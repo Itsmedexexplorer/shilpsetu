@@ -89,6 +89,36 @@ export type Database = {
         }
         Relationships: []
       }
+      inquiry_keys: {
+        Row: {
+          inquiry_id: string
+          key_hash: string
+        }
+        Insert: {
+          inquiry_id: string
+          key_hash: string
+        }
+        Update: {
+          inquiry_id?: string
+          key_hash?: string
+        }
+        Relationships: []
+      }
+      product_keys: {
+        Row: {
+          key_hash: string
+          product_id: string
+        }
+        Insert: {
+          key_hash: string
+          product_id: string
+        }
+        Update: {
+          key_hash?: string
+          product_id?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           category: string
@@ -142,7 +172,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      _hk: { Args: { k: string }; Returns: string }
+      delete_product: { Args: { k: string; pid: string }; Returns: undefined }
+      patch_inquiry: {
+        Args: { iid: string; k: string; p: Json }
+        Returns: undefined
+      }
+      save_inquiry: { Args: { i: Json; k: string }; Returns: undefined }
+      save_product: { Args: { k: string; p: Json }; Returns: undefined }
+      set_product_status: {
+        Args: { k: string; pid: string; s: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
