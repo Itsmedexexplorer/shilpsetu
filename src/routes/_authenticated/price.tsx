@@ -4,7 +4,7 @@ import { Btn, Screen, Title, TopBar } from "@/components/shilp/ui";
 import { advisePrice } from "@/lib/ai-demo";
 import { rupees, useShilp } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/price")({
+export const Route = createFileRoute("/_authenticated/price")({
   head: () => ({
     meta: [
       { title: "Find your fair price — SHILPSETU AI" },

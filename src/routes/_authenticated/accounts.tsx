@@ -12,7 +12,7 @@ import { Btn, Screen, Title, TopBar } from "@/components/shilp/ui";
 import { useT } from "@/lib/i18n";
 import { DEMO_ACCOUNTS, useShilp, type Role } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/accounts")({
+export const Route = createFileRoute("/_authenticated/accounts")({
   head: () => ({
     meta: [
       { title: "Switch profile — SHILPSETU AI" },

@@ -6,7 +6,7 @@ import { AreaField, Btn, Field, Screen, Title, TopBar } from "@/components/shilp
 import { useShilp } from "@/lib/shilp-store";
 import { cleanText, LIMITS } from "@/lib/validate";
 
-export const Route = createFileRoute("/edit")({
+export const Route = createFileRoute("/_authenticated/edit")({
   head: () => ({
     meta: [
       { title: "Edit your listing — SHILPSETU AI" },

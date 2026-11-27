@@ -18,7 +18,7 @@ import { Motif } from "@/components/shilp/ui";
 import { useT } from "@/lib/i18n";
 import { useShilp } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/profile")({
+export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
     meta: [
       { title: "My Profile — SHILPSETU AI" },

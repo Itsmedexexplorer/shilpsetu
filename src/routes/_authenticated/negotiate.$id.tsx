@@ -17,7 +17,7 @@ import { useT } from "@/lib/i18n";
 import { rupees, useShilp } from "@/lib/shilp-store";
 import { useVoiceNote } from "@/lib/use-voice-note";
 
-export const Route = createFileRoute("/negotiate/$id")({
+export const Route = createFileRoute("/_authenticated/negotiate/$id")({
   head: () => ({
     meta: [
       { title: "AI Bargain Coach — SHILPSETU AI" },

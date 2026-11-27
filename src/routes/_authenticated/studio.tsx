@@ -5,7 +5,7 @@ import demoBefore from "@/assets/vase-before.jpg";
 import { AiBadge, Btn, ErrorNote, Screen, Title, TopBar } from "@/components/shilp/ui";
 import { useShilp } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/studio")({
+export const Route = createFileRoute("/_authenticated/studio")({
   head: () => ({
     meta: [
       { title: "AI Image Studio — SHILPSETU AI" },

@@ -5,7 +5,7 @@ import { Empty, Motif } from "@/components/shilp/ui";
 import { useT } from "@/lib/i18n";
 import { rupees, useShilp, type Inquiry } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/orders")({
+export const Route = createFileRoute("/_authenticated/orders")({
   head: () => ({
     meta: [
       { title: "Orders & Inquiries — SHILPSETU AI" },

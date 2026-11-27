@@ -4,7 +4,7 @@ import demoAfter from "@/assets/vase-after.jpg";
 import { Btn, Screen, Title, TopBar } from "@/components/shilp/ui";
 import { rupees, useShilp } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/review")({
+export const Route = createFileRoute("/_authenticated/review")({
   head: () => ({
     meta: [
       { title: "Review your listing — SHILPSETU AI" },

@@ -6,7 +6,7 @@ import { useT } from "@/lib/i18n";
 import { useShilp } from "@/lib/shilp-store";
 import { isAge, LIMITS } from "@/lib/validate";
 
-export const Route = createFileRoute("/setup")({
+export const Route = createFileRoute("/_authenticated/setup")({
   head: () => ({
     meta: [
       { title: "Your details — SHILPSETU AI" },

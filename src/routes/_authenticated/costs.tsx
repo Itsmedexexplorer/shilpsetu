@@ -3,7 +3,7 @@ import { Btn, ErrorNote, Field, Screen, Title, TopBar } from "@/components/shilp
 import { rupees, useShilp } from "@/lib/shilp-store";
 import { useState } from "react";
 
-export const Route = createFileRoute("/costs")({
+export const Route = createFileRoute("/_authenticated/costs")({
   head: () => ({
     meta: [
       { title: "Know your real cost — SHILPSETU AI" },

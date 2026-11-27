@@ -44,7 +44,7 @@ function Splash() {
         />
 
         <h1
-          className="mt-6 text-[clamp(2.4rem,12vw,3rem)] leading-none font-extrabold tracking-tight"
+          className="mt-6 text-[clamp(2.4rem,12vw,3rem)] leading-none font-brand"
           style={{ animation: "rise-in .5s .1s both" }}
         >
           ShilpSetu

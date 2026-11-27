@@ -7,7 +7,7 @@ import { transcribeAudio } from "@/lib/ai.functions";
 import { DEMO_TRANSCRIPT } from "@/lib/ai-demo";
 import { useShilp } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/voice")({
+export const Route = createFileRoute("/_authenticated/voice")({
   head: () => ({
     meta: [
       { title: "Describe your product by voice — SHILPSETU AI" },

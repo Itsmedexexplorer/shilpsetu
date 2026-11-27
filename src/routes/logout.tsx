@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
 import { Btn, Motif, Screen, TopBar } from "@/components/shilp/ui";
+import { supabase } from "@/integrations/supabase/client";
 import { useT } from "@/lib/i18n";
 import { useShilp } from "@/lib/shilp-store";
 
@@ -26,7 +27,8 @@ function LogoutScreen() {
   const navigate = useNavigate();
   const [done, setDone] = useState(false);
 
-  const confirm = () => {
+  const confirm = async () => {
+    await supabase.auth.signOut();
     signOut();
     setDone(true);
   };
@@ -53,7 +55,7 @@ function LogoutScreen() {
 
       <div className="space-y-2 pb-8">
         {done ? (
-          <Btn variant="forest" onClick={() => navigate({ to: "/" })}>
+          <Btn variant="forest" onClick={() => navigate({ to: "/", replace: true })}>
             {t("logout.back")}
           </Btn>
         ) : (

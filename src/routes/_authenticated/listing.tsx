@@ -4,7 +4,7 @@ import demoAfter from "@/assets/vase-after.jpg";
 import { AiBadge, Btn, Screen, Title, TopBar } from "@/components/shilp/ui";
 import { useShilp } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/listing")({
+export const Route = createFileRoute("/_authenticated/listing")({
   head: () => ({
     meta: [
       { title: "Your product story is ready — SHILPSETU AI" },

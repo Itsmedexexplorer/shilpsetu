@@ -10,76 +10,52 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountsRouteImport } from './routes/accounts'
-import { Route as CaptureRouteImport } from './routes/capture'
-import { Route as CatalogRouteImport } from './routes/catalog'
-import { Route as CostsRouteImport } from './routes/costs'
-import { Route as EditRouteImport } from './routes/edit'
-import { Route as HomeRouteImport } from './routes/home'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as LanguageRouteImport } from './routes/language'
-import { Route as ListingRouteImport } from './routes/listing'
 import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as MarketRouteImport } from './routes/market'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
-import { Route as OrdersRouteImport } from './routes/orders'
-import { Route as PriceRouteImport } from './routes/price'
-import { Route as ProcessingRouteImport } from './routes/processing'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as PublishedRouteImport } from './routes/published'
-import { Route as ReviewRouteImport } from './routes/review'
-import { Route as RoleRouteImport } from './routes/role'
-import { Route as SetupRouteImport } from './routes/setup'
-import { Route as StudioRouteImport } from './routes/studio'
-import { Route as VoiceRouteImport } from './routes/voice'
+import { Route as AuthenticatedAccountsRouteImport } from './routes/_authenticated/accounts'
+import { Route as AuthenticatedCaptureRouteImport } from './routes/_authenticated/capture'
+import { Route as AuthenticatedCatalogRouteImport } from './routes/_authenticated/catalog'
+import { Route as AuthenticatedCostsRouteImport } from './routes/_authenticated/costs'
+import { Route as AuthenticatedEditRouteImport } from './routes/_authenticated/edit'
+import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedListingRouteImport } from './routes/_authenticated/listing'
+import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
+import { Route as AuthenticatedPriceRouteImport } from './routes/_authenticated/price'
+import { Route as AuthenticatedProcessingRouteImport } from './routes/_authenticated/processing'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedPublishedRouteImport } from './routes/_authenticated/published'
+import { Route as AuthenticatedReviewRouteImport } from './routes/_authenticated/review'
+import { Route as AuthenticatedRoleRouteImport } from './routes/_authenticated/role'
+import { Route as AuthenticatedSetupRouteImport } from './routes/_authenticated/setup'
+import { Route as AuthenticatedStudioRouteImport } from './routes/_authenticated/studio'
+import { Route as AuthenticatedVoiceRouteImport } from './routes/_authenticated/voice'
 import { Route as ApiEnhancePhotoRouteImport } from './routes/api/enhance-photo'
-import { Route as BulkIdRouteImport } from './routes/bulk.$id'
-import { Route as InquiryIdRouteImport } from './routes/inquiry.$id'
-import { Route as NegotiateIdRouteImport } from './routes/negotiate.$id'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
+import { Route as AuthenticatedBulkIdRouteImport } from './routes/_authenticated/bulk.$id'
+import { Route as AuthenticatedInquiryIdRouteImport } from './routes/_authenticated/inquiry.$id'
+import { Route as AuthenticatedNegotiateIdRouteImport } from './routes/_authenticated/negotiate.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountsRoute = AccountsRouteImport.update({
-  id: '/accounts',
-  path: '/accounts',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CaptureRoute = CaptureRouteImport.update({
-  id: '/capture',
-  path: '/capture',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CatalogRoute = CatalogRouteImport.update({
-  id: '/catalog',
-  path: '/catalog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CostsRoute = CostsRouteImport.update({
-  id: '/costs',
-  path: '/costs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EditRoute = EditRouteImport.update({
-  id: '/edit',
-  path: '/edit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HomeRoute = HomeRouteImport.update({
-  id: '/home',
-  path: '/home',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LanguageRoute = LanguageRouteImport.update({
   id: '/language',
   path: '/language',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ListingRoute = ListingRouteImport.update({
-  id: '/listing',
-  path: '/listing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogoutRoute = LogoutRouteImport.update({
@@ -97,74 +73,94 @@ const OnboardingRoute = OnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OrdersRoute = OrdersRouteImport.update({
+const AuthenticatedAccountsRoute = AuthenticatedAccountsRouteImport.update({
+  id: '/accounts',
+  path: '/accounts',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCaptureRoute = AuthenticatedCaptureRouteImport.update({
+  id: '/capture',
+  path: '/capture',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCatalogRoute = AuthenticatedCatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCostsRoute = AuthenticatedCostsRouteImport.update({
+  id: '/costs',
+  path: '/costs',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedEditRoute = AuthenticatedEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedListingRoute = AuthenticatedListingRouteImport.update({
+  id: '/listing',
+  path: '/listing',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const PriceRoute = PriceRouteImport.update({
+const AuthenticatedPriceRoute = AuthenticatedPriceRouteImport.update({
   id: '/price',
   path: '/price',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ProcessingRoute = ProcessingRouteImport.update({
+const AuthenticatedProcessingRoute = AuthenticatedProcessingRouteImport.update({
   id: '/processing',
   path: '/processing',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ProfileRoute = ProfileRouteImport.update({
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const PublishedRoute = PublishedRouteImport.update({
+const AuthenticatedPublishedRoute = AuthenticatedPublishedRouteImport.update({
   id: '/published',
   path: '/published',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ReviewRoute = ReviewRouteImport.update({
+const AuthenticatedReviewRoute = AuthenticatedReviewRouteImport.update({
   id: '/review',
   path: '/review',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const RoleRoute = RoleRouteImport.update({
+const AuthenticatedRoleRoute = AuthenticatedRoleRouteImport.update({
   id: '/role',
   path: '/role',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const SetupRoute = SetupRouteImport.update({
+const AuthenticatedSetupRoute = AuthenticatedSetupRouteImport.update({
   id: '/setup',
   path: '/setup',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const StudioRoute = StudioRouteImport.update({
+const AuthenticatedStudioRoute = AuthenticatedStudioRouteImport.update({
   id: '/studio',
   path: '/studio',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const VoiceRoute = VoiceRouteImport.update({
+const AuthenticatedVoiceRoute = AuthenticatedVoiceRouteImport.update({
   id: '/voice',
   path: '/voice',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiEnhancePhotoRoute = ApiEnhancePhotoRouteImport.update({
   id: '/api/enhance-photo',
   path: '/api/enhance-photo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BulkIdRoute = BulkIdRouteImport.update({
-  id: '/bulk/$id',
-  path: '/bulk/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InquiryIdRoute = InquiryIdRouteImport.update({
-  id: '/inquiry/$id',
-  path: '/inquiry/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NegotiateIdRoute = NegotiateIdRouteImport.update({
-  id: '/negotiate/$id',
-  path: '/negotiate/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductIdRoute = ProductIdRouteImport.update({
@@ -172,110 +168,131 @@ const ProductIdRoute = ProductIdRouteImport.update({
   path: '/product/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBulkIdRoute = AuthenticatedBulkIdRouteImport.update({
+  id: '/bulk/$id',
+  path: '/bulk/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedInquiryIdRoute = AuthenticatedInquiryIdRouteImport.update({
+  id: '/inquiry/$id',
+  path: '/inquiry/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNegotiateIdRoute =
+  AuthenticatedNegotiateIdRouteImport.update({
+    id: '/negotiate/$id',
+    path: '/negotiate/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/capture': typeof CaptureRoute
-  '/catalog': typeof CatalogRoute
-  '/costs': typeof CostsRoute
-  '/edit': typeof EditRoute
-  '/home': typeof HomeRoute
+  '/auth': typeof AuthRoute
   '/language': typeof LanguageRoute
-  '/listing': typeof ListingRoute
   '/logout': typeof LogoutRoute
   '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
-  '/orders': typeof OrdersRoute
-  '/price': typeof PriceRoute
-  '/processing': typeof ProcessingRoute
-  '/profile': typeof ProfileRoute
-  '/published': typeof PublishedRoute
-  '/review': typeof ReviewRoute
-  '/role': typeof RoleRoute
-  '/setup': typeof SetupRoute
-  '/studio': typeof StudioRoute
-  '/voice': typeof VoiceRoute
+  '/accounts': typeof AuthenticatedAccountsRoute
+  '/capture': typeof AuthenticatedCaptureRoute
+  '/catalog': typeof AuthenticatedCatalogRoute
+  '/costs': typeof AuthenticatedCostsRoute
+  '/edit': typeof AuthenticatedEditRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/listing': typeof AuthenticatedListingRoute
+  '/orders': typeof AuthenticatedOrdersRoute
+  '/price': typeof AuthenticatedPriceRoute
+  '/processing': typeof AuthenticatedProcessingRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/published': typeof AuthenticatedPublishedRoute
+  '/review': typeof AuthenticatedReviewRoute
+  '/role': typeof AuthenticatedRoleRoute
+  '/setup': typeof AuthenticatedSetupRoute
+  '/studio': typeof AuthenticatedStudioRoute
+  '/voice': typeof AuthenticatedVoiceRoute
   '/api/enhance-photo': typeof ApiEnhancePhotoRoute
-  '/bulk/$id': typeof BulkIdRoute
-  '/inquiry/$id': typeof InquiryIdRoute
-  '/negotiate/$id': typeof NegotiateIdRoute
   '/product/$id': typeof ProductIdRoute
+  '/bulk/$id': typeof AuthenticatedBulkIdRoute
+  '/inquiry/$id': typeof AuthenticatedInquiryIdRoute
+  '/negotiate/$id': typeof AuthenticatedNegotiateIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/capture': typeof CaptureRoute
-  '/catalog': typeof CatalogRoute
-  '/costs': typeof CostsRoute
-  '/edit': typeof EditRoute
-  '/home': typeof HomeRoute
+  '/auth': typeof AuthRoute
   '/language': typeof LanguageRoute
-  '/listing': typeof ListingRoute
   '/logout': typeof LogoutRoute
   '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
-  '/orders': typeof OrdersRoute
-  '/price': typeof PriceRoute
-  '/processing': typeof ProcessingRoute
-  '/profile': typeof ProfileRoute
-  '/published': typeof PublishedRoute
-  '/review': typeof ReviewRoute
-  '/role': typeof RoleRoute
-  '/setup': typeof SetupRoute
-  '/studio': typeof StudioRoute
-  '/voice': typeof VoiceRoute
+  '/accounts': typeof AuthenticatedAccountsRoute
+  '/capture': typeof AuthenticatedCaptureRoute
+  '/catalog': typeof AuthenticatedCatalogRoute
+  '/costs': typeof AuthenticatedCostsRoute
+  '/edit': typeof AuthenticatedEditRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/listing': typeof AuthenticatedListingRoute
+  '/orders': typeof AuthenticatedOrdersRoute
+  '/price': typeof AuthenticatedPriceRoute
+  '/processing': typeof AuthenticatedProcessingRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/published': typeof AuthenticatedPublishedRoute
+  '/review': typeof AuthenticatedReviewRoute
+  '/role': typeof AuthenticatedRoleRoute
+  '/setup': typeof AuthenticatedSetupRoute
+  '/studio': typeof AuthenticatedStudioRoute
+  '/voice': typeof AuthenticatedVoiceRoute
   '/api/enhance-photo': typeof ApiEnhancePhotoRoute
-  '/bulk/$id': typeof BulkIdRoute
-  '/inquiry/$id': typeof InquiryIdRoute
-  '/negotiate/$id': typeof NegotiateIdRoute
   '/product/$id': typeof ProductIdRoute
+  '/bulk/$id': typeof AuthenticatedBulkIdRoute
+  '/inquiry/$id': typeof AuthenticatedInquiryIdRoute
+  '/negotiate/$id': typeof AuthenticatedNegotiateIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/capture': typeof CaptureRoute
-  '/catalog': typeof CatalogRoute
-  '/costs': typeof CostsRoute
-  '/edit': typeof EditRoute
-  '/home': typeof HomeRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/language': typeof LanguageRoute
-  '/listing': typeof ListingRoute
   '/logout': typeof LogoutRoute
   '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
-  '/orders': typeof OrdersRoute
-  '/price': typeof PriceRoute
-  '/processing': typeof ProcessingRoute
-  '/profile': typeof ProfileRoute
-  '/published': typeof PublishedRoute
-  '/review': typeof ReviewRoute
-  '/role': typeof RoleRoute
-  '/setup': typeof SetupRoute
-  '/studio': typeof StudioRoute
-  '/voice': typeof VoiceRoute
+  '/_authenticated/accounts': typeof AuthenticatedAccountsRoute
+  '/_authenticated/capture': typeof AuthenticatedCaptureRoute
+  '/_authenticated/catalog': typeof AuthenticatedCatalogRoute
+  '/_authenticated/costs': typeof AuthenticatedCostsRoute
+  '/_authenticated/edit': typeof AuthenticatedEditRoute
+  '/_authenticated/home': typeof AuthenticatedHomeRoute
+  '/_authenticated/listing': typeof AuthenticatedListingRoute
+  '/_authenticated/orders': typeof AuthenticatedOrdersRoute
+  '/_authenticated/price': typeof AuthenticatedPriceRoute
+  '/_authenticated/processing': typeof AuthenticatedProcessingRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/published': typeof AuthenticatedPublishedRoute
+  '/_authenticated/review': typeof AuthenticatedReviewRoute
+  '/_authenticated/role': typeof AuthenticatedRoleRoute
+  '/_authenticated/setup': typeof AuthenticatedSetupRoute
+  '/_authenticated/studio': typeof AuthenticatedStudioRoute
+  '/_authenticated/voice': typeof AuthenticatedVoiceRoute
   '/api/enhance-photo': typeof ApiEnhancePhotoRoute
-  '/bulk/$id': typeof BulkIdRoute
-  '/inquiry/$id': typeof InquiryIdRoute
-  '/negotiate/$id': typeof NegotiateIdRoute
   '/product/$id': typeof ProductIdRoute
+  '/_authenticated/bulk/$id': typeof AuthenticatedBulkIdRoute
+  '/_authenticated/inquiry/$id': typeof AuthenticatedInquiryIdRoute
+  '/_authenticated/negotiate/$id': typeof AuthenticatedNegotiateIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
+    | '/language'
+    | '/logout'
+    | '/market'
+    | '/onboarding'
     | '/accounts'
     | '/capture'
     | '/catalog'
     | '/costs'
     | '/edit'
     | '/home'
-    | '/language'
     | '/listing'
-    | '/logout'
-    | '/market'
-    | '/onboarding'
     | '/orders'
     | '/price'
     | '/processing'
@@ -287,24 +304,25 @@ export interface FileRouteTypes {
     | '/studio'
     | '/voice'
     | '/api/enhance-photo'
+    | '/product/$id'
     | '/bulk/$id'
     | '/inquiry/$id'
     | '/negotiate/$id'
-    | '/product/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
+    | '/language'
+    | '/logout'
+    | '/market'
+    | '/onboarding'
     | '/accounts'
     | '/capture'
     | '/catalog'
     | '/costs'
     | '/edit'
     | '/home'
-    | '/language'
     | '/listing'
-    | '/logout'
-    | '/market'
-    | '/onboarding'
     | '/orders'
     | '/price'
     | '/processing'
@@ -316,68 +334,52 @@ export interface FileRouteTypes {
     | '/studio'
     | '/voice'
     | '/api/enhance-photo'
+    | '/product/$id'
     | '/bulk/$id'
     | '/inquiry/$id'
     | '/negotiate/$id'
-    | '/product/$id'
   id:
     | '__root__'
     | '/'
-    | '/accounts'
-    | '/capture'
-    | '/catalog'
-    | '/costs'
-    | '/edit'
-    | '/home'
+    | '/_authenticated'
+    | '/auth'
     | '/language'
-    | '/listing'
     | '/logout'
     | '/market'
     | '/onboarding'
-    | '/orders'
-    | '/price'
-    | '/processing'
-    | '/profile'
-    | '/published'
-    | '/review'
-    | '/role'
-    | '/setup'
-    | '/studio'
-    | '/voice'
+    | '/_authenticated/accounts'
+    | '/_authenticated/capture'
+    | '/_authenticated/catalog'
+    | '/_authenticated/costs'
+    | '/_authenticated/edit'
+    | '/_authenticated/home'
+    | '/_authenticated/listing'
+    | '/_authenticated/orders'
+    | '/_authenticated/price'
+    | '/_authenticated/processing'
+    | '/_authenticated/profile'
+    | '/_authenticated/published'
+    | '/_authenticated/review'
+    | '/_authenticated/role'
+    | '/_authenticated/setup'
+    | '/_authenticated/studio'
+    | '/_authenticated/voice'
     | '/api/enhance-photo'
-    | '/bulk/$id'
-    | '/inquiry/$id'
-    | '/negotiate/$id'
     | '/product/$id'
+    | '/_authenticated/bulk/$id'
+    | '/_authenticated/inquiry/$id'
+    | '/_authenticated/negotiate/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AccountsRoute: typeof AccountsRoute
-  CaptureRoute: typeof CaptureRoute
-  CatalogRoute: typeof CatalogRoute
-  CostsRoute: typeof CostsRoute
-  EditRoute: typeof EditRoute
-  HomeRoute: typeof HomeRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   LanguageRoute: typeof LanguageRoute
-  ListingRoute: typeof ListingRoute
   LogoutRoute: typeof LogoutRoute
   MarketRoute: typeof MarketRoute
   OnboardingRoute: typeof OnboardingRoute
-  OrdersRoute: typeof OrdersRoute
-  PriceRoute: typeof PriceRoute
-  ProcessingRoute: typeof ProcessingRoute
-  ProfileRoute: typeof ProfileRoute
-  PublishedRoute: typeof PublishedRoute
-  ReviewRoute: typeof ReviewRoute
-  RoleRoute: typeof RoleRoute
-  SetupRoute: typeof SetupRoute
-  StudioRoute: typeof StudioRoute
-  VoiceRoute: typeof VoiceRoute
   ApiEnhancePhotoRoute: typeof ApiEnhancePhotoRoute
-  BulkIdRoute: typeof BulkIdRoute
-  InquiryIdRoute: typeof InquiryIdRoute
-  NegotiateIdRoute: typeof NegotiateIdRoute
   ProductIdRoute: typeof ProductIdRoute
 }
 
@@ -390,46 +392,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/accounts': {
-      id: '/accounts'
-      path: '/accounts'
-      fullPath: '/accounts'
-      preLoaderRoute: typeof AccountsRouteImport
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/capture': {
-      id: '/capture'
-      path: '/capture'
-      fullPath: '/capture'
-      preLoaderRoute: typeof CaptureRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/catalog': {
-      id: '/catalog'
-      path: '/catalog'
-      fullPath: '/catalog'
-      preLoaderRoute: typeof CatalogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/costs': {
-      id: '/costs'
-      path: '/costs'
-      fullPath: '/costs'
-      preLoaderRoute: typeof CostsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/edit': {
-      id: '/edit'
-      path: '/edit'
-      fullPath: '/edit'
-      preLoaderRoute: typeof EditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/home': {
-      id: '/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof HomeRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/language': {
@@ -437,13 +411,6 @@ declare module '@tanstack/react-router' {
       path: '/language'
       fullPath: '/language'
       preLoaderRoute: typeof LanguageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/listing': {
-      id: '/listing'
-      path: '/listing'
-      fullPath: '/listing'
-      preLoaderRoute: typeof ListingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/logout': {
@@ -467,102 +434,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/orders': {
-      id: '/orders'
+    '/_authenticated/accounts': {
+      id: '/_authenticated/accounts'
+      path: '/accounts'
+      fullPath: '/accounts'
+      preLoaderRoute: typeof AuthenticatedAccountsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/capture': {
+      id: '/_authenticated/capture'
+      path: '/capture'
+      fullPath: '/capture'
+      preLoaderRoute: typeof AuthenticatedCaptureRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/catalog': {
+      id: '/_authenticated/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof AuthenticatedCatalogRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/costs': {
+      id: '/_authenticated/costs'
+      path: '/costs'
+      fullPath: '/costs'
+      preLoaderRoute: typeof AuthenticatedCostsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/edit': {
+      id: '/_authenticated/edit'
+      path: '/edit'
+      fullPath: '/edit'
+      preLoaderRoute: typeof AuthenticatedEditRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/home': {
+      id: '/_authenticated/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof AuthenticatedHomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/listing': {
+      id: '/_authenticated/listing'
+      path: '/listing'
+      fullPath: '/listing'
+      preLoaderRoute: typeof AuthenticatedListingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/orders': {
+      id: '/_authenticated/orders'
       path: '/orders'
       fullPath: '/orders'
-      preLoaderRoute: typeof OrdersRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/price': {
-      id: '/price'
+    '/_authenticated/price': {
+      id: '/_authenticated/price'
       path: '/price'
       fullPath: '/price'
-      preLoaderRoute: typeof PriceRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedPriceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/processing': {
-      id: '/processing'
+    '/_authenticated/processing': {
+      id: '/_authenticated/processing'
       path: '/processing'
       fullPath: '/processing'
-      preLoaderRoute: typeof ProcessingRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedProcessingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/profile': {
-      id: '/profile'
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
       path: '/profile'
       fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/published': {
-      id: '/published'
+    '/_authenticated/published': {
+      id: '/_authenticated/published'
       path: '/published'
       fullPath: '/published'
-      preLoaderRoute: typeof PublishedRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedPublishedRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/review': {
-      id: '/review'
+    '/_authenticated/review': {
+      id: '/_authenticated/review'
       path: '/review'
       fullPath: '/review'
-      preLoaderRoute: typeof ReviewRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedReviewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/role': {
-      id: '/role'
+    '/_authenticated/role': {
+      id: '/_authenticated/role'
       path: '/role'
       fullPath: '/role'
-      preLoaderRoute: typeof RoleRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedRoleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/setup': {
-      id: '/setup'
+    '/_authenticated/setup': {
+      id: '/_authenticated/setup'
       path: '/setup'
       fullPath: '/setup'
-      preLoaderRoute: typeof SetupRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedSetupRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/studio': {
-      id: '/studio'
+    '/_authenticated/studio': {
+      id: '/_authenticated/studio'
       path: '/studio'
       fullPath: '/studio'
-      preLoaderRoute: typeof StudioRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedStudioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/voice': {
-      id: '/voice'
+    '/_authenticated/voice': {
+      id: '/_authenticated/voice'
       path: '/voice'
       fullPath: '/voice'
-      preLoaderRoute: typeof VoiceRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedVoiceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/enhance-photo': {
       id: '/api/enhance-photo'
       path: '/api/enhance-photo'
       fullPath: '/api/enhance-photo'
       preLoaderRoute: typeof ApiEnhancePhotoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bulk/$id': {
-      id: '/bulk/$id'
-      path: '/bulk/$id'
-      fullPath: '/bulk/$id'
-      preLoaderRoute: typeof BulkIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inquiry/$id': {
-      id: '/inquiry/$id'
-      path: '/inquiry/$id'
-      fullPath: '/inquiry/$id'
-      preLoaderRoute: typeof InquiryIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/negotiate/$id': {
-      id: '/negotiate/$id'
-      path: '/negotiate/$id'
-      fullPath: '/negotiate/$id'
-      preLoaderRoute: typeof NegotiateIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product/$id': {
@@ -572,36 +567,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/bulk/$id': {
+      id: '/_authenticated/bulk/$id'
+      path: '/bulk/$id'
+      fullPath: '/bulk/$id'
+      preLoaderRoute: typeof AuthenticatedBulkIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inquiry/$id': {
+      id: '/_authenticated/inquiry/$id'
+      path: '/inquiry/$id'
+      fullPath: '/inquiry/$id'
+      preLoaderRoute: typeof AuthenticatedInquiryIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/negotiate/$id': {
+      id: '/_authenticated/negotiate/$id'
+      path: '/negotiate/$id'
+      fullPath: '/negotiate/$id'
+      preLoaderRoute: typeof AuthenticatedNegotiateIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountsRoute: typeof AuthenticatedAccountsRoute
+  AuthenticatedCaptureRoute: typeof AuthenticatedCaptureRoute
+  AuthenticatedCatalogRoute: typeof AuthenticatedCatalogRoute
+  AuthenticatedCostsRoute: typeof AuthenticatedCostsRoute
+  AuthenticatedEditRoute: typeof AuthenticatedEditRoute
+  AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
+  AuthenticatedListingRoute: typeof AuthenticatedListingRoute
+  AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
+  AuthenticatedPriceRoute: typeof AuthenticatedPriceRoute
+  AuthenticatedProcessingRoute: typeof AuthenticatedProcessingRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedPublishedRoute: typeof AuthenticatedPublishedRoute
+  AuthenticatedReviewRoute: typeof AuthenticatedReviewRoute
+  AuthenticatedRoleRoute: typeof AuthenticatedRoleRoute
+  AuthenticatedSetupRoute: typeof AuthenticatedSetupRoute
+  AuthenticatedStudioRoute: typeof AuthenticatedStudioRoute
+  AuthenticatedVoiceRoute: typeof AuthenticatedVoiceRoute
+  AuthenticatedBulkIdRoute: typeof AuthenticatedBulkIdRoute
+  AuthenticatedInquiryIdRoute: typeof AuthenticatedInquiryIdRoute
+  AuthenticatedNegotiateIdRoute: typeof AuthenticatedNegotiateIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountsRoute: AuthenticatedAccountsRoute,
+  AuthenticatedCaptureRoute: AuthenticatedCaptureRoute,
+  AuthenticatedCatalogRoute: AuthenticatedCatalogRoute,
+  AuthenticatedCostsRoute: AuthenticatedCostsRoute,
+  AuthenticatedEditRoute: AuthenticatedEditRoute,
+  AuthenticatedHomeRoute: AuthenticatedHomeRoute,
+  AuthenticatedListingRoute: AuthenticatedListingRoute,
+  AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
+  AuthenticatedPriceRoute: AuthenticatedPriceRoute,
+  AuthenticatedProcessingRoute: AuthenticatedProcessingRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedPublishedRoute: AuthenticatedPublishedRoute,
+  AuthenticatedReviewRoute: AuthenticatedReviewRoute,
+  AuthenticatedRoleRoute: AuthenticatedRoleRoute,
+  AuthenticatedSetupRoute: AuthenticatedSetupRoute,
+  AuthenticatedStudioRoute: AuthenticatedStudioRoute,
+  AuthenticatedVoiceRoute: AuthenticatedVoiceRoute,
+  AuthenticatedBulkIdRoute: AuthenticatedBulkIdRoute,
+  AuthenticatedInquiryIdRoute: AuthenticatedInquiryIdRoute,
+  AuthenticatedNegotiateIdRoute: AuthenticatedNegotiateIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AccountsRoute: AccountsRoute,
-  CaptureRoute: CaptureRoute,
-  CatalogRoute: CatalogRoute,
-  CostsRoute: CostsRoute,
-  EditRoute: EditRoute,
-  HomeRoute: HomeRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   LanguageRoute: LanguageRoute,
-  ListingRoute: ListingRoute,
   LogoutRoute: LogoutRoute,
   MarketRoute: MarketRoute,
   OnboardingRoute: OnboardingRoute,
-  OrdersRoute: OrdersRoute,
-  PriceRoute: PriceRoute,
-  ProcessingRoute: ProcessingRoute,
-  ProfileRoute: ProfileRoute,
-  PublishedRoute: PublishedRoute,
-  ReviewRoute: ReviewRoute,
-  RoleRoute: RoleRoute,
-  SetupRoute: SetupRoute,
-  StudioRoute: StudioRoute,
-  VoiceRoute: VoiceRoute,
   ApiEnhancePhotoRoute: ApiEnhancePhotoRoute,
-  BulkIdRoute: BulkIdRoute,
-  InquiryIdRoute: InquiryIdRoute,
-  NegotiateIdRoute: NegotiateIdRoute,
   ProductIdRoute: ProductIdRoute,
 }
 export const routeTree = rootRouteImport

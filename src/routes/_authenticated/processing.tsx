@@ -8,7 +8,7 @@ import { generateListing, PIPELINE } from "@/lib/ai-demo";
 import { useShilp } from "@/lib/shilp-store";
 
 
-export const Route = createFileRoute("/processing")({
+export const Route = createFileRoute("/_authenticated/processing")({
   head: () => ({
     meta: [
       { title: "Creating your catalog — SHILPSETU AI" },

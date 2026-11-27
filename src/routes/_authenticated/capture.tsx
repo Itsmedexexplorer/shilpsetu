@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import demoPhoto from "@/assets/vase-before.jpg";
 import { useShilp } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/capture")({
+export const Route = createFileRoute("/_authenticated/capture")({
   head: () => ({
     meta: [
       { title: "Capture your product — SHILPSETU AI" },

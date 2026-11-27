@@ -4,7 +4,7 @@ import { Btn, Screen, Title, TopBar } from "@/components/shilp/ui";
 import { useT } from "@/lib/i18n";
 import { useShilp, type Role } from "@/lib/shilp-store";
 
-export const Route = createFileRoute("/role")({
+export const Route = createFileRoute("/_authenticated/role")({
   head: () => ({
     meta: [
       { title: "Who are you? — SHILPSETU AI" },

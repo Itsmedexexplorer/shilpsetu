@@ -6,7 +6,7 @@ import { useT } from "@/lib/i18n";
 import { rupees, useShilp } from "@/lib/shilp-store";
 import { isContact, LIMITS, toAmount } from "@/lib/validate";
 
-export const Route = createFileRoute("/bulk/$id")({
+export const Route = createFileRoute("/_authenticated/bulk/$id")({
   head: () => ({
     meta: [
       { title: "Place a bulk order — SHILPSETU AI" },

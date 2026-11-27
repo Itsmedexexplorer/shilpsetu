@@ -6,7 +6,7 @@ import { useT } from "@/lib/i18n";
 import { useShilp } from "@/lib/shilp-store";
 import { isContact, LIMITS, toAmount } from "@/lib/validate";
 
-export const Route = createFileRoute("/inquiry/$id")({
+export const Route = createFileRoute("/_authenticated/inquiry/$id")({
   head: () => ({
     meta: [
       { title: "Send an inquiry — SHILPSETU AI" },

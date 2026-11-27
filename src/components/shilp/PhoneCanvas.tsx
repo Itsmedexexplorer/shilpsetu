@@ -5,8 +5,8 @@ export function PhoneCanvas({ children }: { children: ReactNode }) {
     <div className="min-h-[100dvh] bg-ivory lg:flex lg:items-center lg:justify-center lg:gap-16 lg:bg-forest-deep lg:px-16 lg:py-14">
       <aside className="hidden max-w-xl lg:block">
         <div className="motif-band mb-8 h-1.5 w-28 rounded-full" />
-        <h1 className="font-display text-[4rem] leading-[0.95] font-extrabold text-ivory">
-          SHILPSETU <span className="text-terracotta">AI</span>
+        <h1 className="font-brand text-[4rem] leading-[1.05] text-ivory">
+          ShilpSetu <span className="text-terracotta">AI</span>
         </h1>
         <p className="mt-5 text-xl text-ivory/75">
           From Craft to Commerce in 60 Seconds.
