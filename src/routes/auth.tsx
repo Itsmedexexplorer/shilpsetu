@@ -47,14 +47,23 @@ function AuthScreen() {
         ? await supabase.auth.signUp({ ...creds, options: { emailRedirectTo: window.location.origin } })
         : await supabase.auth.signInWithPassword(creds);
     setBusy(false);
-    if (error) return toast.error(mode === "up" ? "Could not create account. Try another email." : "Email or password is wrong.");
-    if (mode === "up" && !data.session) return setSent(true);
+    if (error) {
+      toast.error(mode === "up" ? "Could not create account. Try another email." : "Email or password is wrong.");
+      return;
+    }
+    if (mode === "up" && !data.session) {
+      setSent(true);
+      return;
+    }
     navigate({ to: "/role", replace: true });
   };
 
   const social = async (p: "google" | "lovable") => {
     const r = await lovable.auth.signInWithOAuth(p, { redirect_uri: window.location.origin });
-    if (r.error) return toast.error("Sign in did not finish. Please try again.");
+    if (r.error) {
+      toast.error("Sign in did not finish. Please try again.");
+      return;
+    }
     if (r.redirected) return;
     navigate({ to: "/role", replace: true });
   };

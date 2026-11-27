@@ -106,19 +106,6 @@ const anyDb = supabase as unknown as {
   removeChannel: (c: unknown) => void;
 };
 
-/** Private per-phone key proving who created a listing or inquiry. */
-function deviceKey(): string {
-  const K = "shilpsetu.device-key.v1";
-  let k = localStorage.getItem(K);
-  if (!k || k.length < 20) {
-    const b = new Uint8Array(24);
-    crypto.getRandomValues(b);
-    k = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
-    localStorage.setItem(K, k);
-  }
-  return k;
-}
-
 export async function fetchMarket(): Promise<{
   products: Product[];
   inquiries: Inquiry[];
@@ -141,7 +128,7 @@ export async function fetchMarket(): Promise<{
 export async function saveProduct(product: Product) {
   const image = await shrinkDataUrl(product.image);
   const avatar = await shrinkDataUrl(product.seller?.avatar ?? "", 256);
-  await anyDb.rpc("save_product", { k: deviceKey(), p: {
+  await anyDb.rpc("save_product", { p: {
     id: product.id,
     title: product.title,
     description: product.description,
@@ -161,7 +148,7 @@ export async function saveInquiry(inquiry: Inquiry) {
   const row = inquiryToRow(inquiry);
   row.buyer_avatar = await shrinkDataUrl(row.buyer_avatar, 256);
   row.product_image = await shrinkDataUrl(row.product_image);
-  await anyDb.rpc("save_inquiry", { i: row, k: deviceKey() });
+  await anyDb.rpc("save_inquiry", { i: row });
 }
 
 export async function patchInquiry(id: string, patch: Partial<Inquiry>) {
@@ -194,17 +181,17 @@ export async function patchInquiry(id: string, patch: Partial<Inquiry>) {
     const column = keyMap[key];
     row[column] = (full as Record<string, unknown>)[column];
   }
-  await anyDb.rpc("patch_inquiry", { iid: id, p: row, k: deviceKey() });
+  await anyDb.rpc("patch_inquiry", { iid: id, p: row });
 }
 
 /** Flip a listing between available and out of stock. */
 export async function patchProductStatus(id: string, status: Product["status"]) {
-  await anyDb.rpc("set_product_status", { pid: id, s: status, k: deviceKey() });
+  await anyDb.rpc("set_product_status", { pid: id, s: status });
 }
 
 /** Remove a listing everywhere. */
 export async function deleteProductRemote(id: string) {
-  await anyDb.rpc("delete_product", { pid: id, k: deviceKey() });
+  await anyDb.rpc("delete_product", { pid: id });
 }
 
 /** Call `onChange` whenever any phone adds or edits a listing or inquiry. */
